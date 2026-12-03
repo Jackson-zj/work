@@ -1,0 +1,9 @@
+赛盒备货单多仓库存 Firefox 版
+
+1. 在 Plugin_Saihe 项目目录运行 node server.mjs。若旧版本地服务已运行，先关闭旧服务，再启动新版。config.json 继续使用现有赛盒开放平台配置。
+2. 在 Firefox 140 或以上版本打开 about:debugging，选择「此 Firefox」→「临时载入附加组件」，选择 saihe-restock-inventory-firefox.zip。
+3. 在 about:addons 找到「赛盒备货单多仓库存」，打开扩展选项。填写项目 config.json 中的 port 和 localKey，保存。
+4. 刷新已登录的赛盒备货单页面，再打开产品页或订单编辑页。各仓库数据会出现在原库存数字下面，格式为「仓库名 可用库存/采购中」。
+
+本地服务需要保持运行。Firefox 重启后需要重新临时加载扩展，长期安装需要 Mozilla 签名。
+遇到临时查询错误时，扩展会自动重试一次。若仍失败，可在对应库存行点击「重试」。

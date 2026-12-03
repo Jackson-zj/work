@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arrival-notification"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31", "PyYAML>=6", "python-dotenv>=1", "openpyxl>=3.1", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-cov>=5"]
+
+[project.scripts]
+arrival-notification = "arrival_notification.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

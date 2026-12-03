@@ -1,0 +1,17 @@
+customer_id: 1536
+warehouse_id: "275"
+stock_order_type: 1
+initial_sync_date: 2026-07-30
+timezone: Asia/Shanghai
+connect_timeout: 5
+read_timeout: 30
+retry_count: 2
+sku_batch_size: 100
+notification:
+  # disabled：更新表格，不发私聊；仍发送群汇总。
+  # test：只给 test_open_ids 推送全部待处理数量；仍发送群汇总。
+  # production：按运营映射正式私聊；仍发送群汇总
+  mode: disabled
+  test_open_ids:
+    - REPLACE_ME
+operators: {}

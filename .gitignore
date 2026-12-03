@@ -1,0 +1,12 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/node_modules/
+**/.venv/
+**/data/
+**/logs/
+**/output/
+**/outputs/
+*.log
+*.pyc

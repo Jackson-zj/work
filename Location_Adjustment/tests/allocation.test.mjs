@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluate, sameInputs, decode} from '../src/allocation.mjs';
+const r={record_id:'r','自定义SKU':'A','调出仓库':['出'],'调入仓库':['入'],'调拨数量':5,'状态':['已提交']};
+const stock=[{ClientSKU:'A',SKU:'123',WareHouseName:'出',PositionCode:'X',GoodNum:10},{ClientSKU:'A',SKU:'123',WareHouseName:'入',PositionCode:'Y',GoodNum:0}];
+test('正常补齐并清理旧核验备注，保留人工备注',()=>{const f=evaluate({...r,备注:'人工\n[库存核验] 旧异常'},stock.map(x=>({...x,PositionCode:'X'})),[r]);assert.equal(f.状态,'待处理');assert.equal(f.系统SKU,'123');assert.equal(f.调入库位,'X');assert.equal(f.备注,'人工');});
+test('查询出的两端库位不同则待确认，同时保留查询值',()=>{const f=evaluate(r,stock,[r]);assert.equal(f.状态,'待确认');assert.equal(f.调出库位,'X');assert.equal(f.调入库位,'Y');assert.match(f.备注,/调入库位Y与调出库位X不一致/);});
+test('已有值冲突时仍根据查询库位判断两端不一致',()=>{const f=evaluate({...r,调出库位:'Z'},stock,[r]);assert.equal(f.状态,'待确认');assert.equal(f.调出库位,undefined);assert.match(f.备注,/不一致/);assert.match(f.备注,/冲突/);});
+test('缺失和冲突不能猜测或覆盖',()=>{const f=evaluate({...r,调出库位:'Z'},[stock[0]], [r]);assert.equal(f.状态,'待确认');assert.equal(f.调出库位,undefined);assert.match(f.备注,/缺失/);assert.match(f.备注,/冲突/);});
+test('计入待处理申请库存占用',()=>{const f=evaluate(r,stock,[r,{...r,record_id:'other',调拨数量:6,状态:['待处理']}]);assert.equal(f.状态,'待确认');assert.match(f.备注,/不足/);});
+test('无效数量、多SKU和多库位都是异常',()=>{const f=evaluate({...r,调拨数量:0},[...stock,{...stock[0],SKU:'456',PositionCode:'Z'}],[r]);assert.equal(f.状态,'待确认');assert.match(f.备注,/数量/);assert.match(f.备注,/不唯一/);});
+test('重复执行备注不累积，人工修改会被检测',()=>{const f=evaluate(r,[],[r]);assert.equal(evaluate({...r,...f},[],[r]).备注,f.备注);assert.equal(sameInputs(r,{...r,调拨数量:6}),false);});
+test('按字段数组解析结构值，拒绝不完整响应',()=>{assert.deepEqual(decode({fields:['状态'],data:[[['已提交']]],record_id_list:['r']}),[{record_id:'r',状态:['已提交']}]);assert.throws(()=>decode({fields:[],data:[[]],record_id_list:[]}));});
+test('SKU首尾空白不影响匹配且同SKU申请合并库存占用',()=>{
+ const padded={...r,自定义SKU:' A   '};
+ const equalPositions=stock.map(x=>({...x,PositionCode:'X'}));
+ const f=evaluate(padded,equalPositions,[padded]);
+ assert.equal(f.状态,'待处理');assert.equal(f.系统SKU,'123');assert.equal(f.调出库位,'X');assert.equal(f.调入库位,'X');
+ const over=evaluate(padded,equalPositions,[padded,{...r,record_id:'other',调拨数量:6,状态:['待处理']}]);
+ assert.equal(over.状态,'待确认');assert.match(over.备注,/不足/);
+});

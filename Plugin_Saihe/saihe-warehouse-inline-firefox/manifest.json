@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "赛盒质检仓库行内显示",
+  "version": "1.1.5",
+  "description": "在赛盒质检列表的采购单号下方自动显示仓库名",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gg20.irobotbox.com/IrobotBox/Procurement/ProcurementCheckList.aspx*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "saihe-warehouse-inline@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  }
+}

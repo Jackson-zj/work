@@ -1,0 +1,7 @@
+logs/
+work/
+.tmp-libs/
+records-*.json
+inventory-query.json
+update-records.json
+update-report.json

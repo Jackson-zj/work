@@ -1,0 +1,2 @@
+"""Inventory alert job."""
+

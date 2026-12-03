@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>赛盒备货单多仓库存设置</title>
+<h1>本地库存服务</h1>
+<p>填写项目 config.json 中的 port 和 localKey。</p>
+<form>
+  <p><label>端口 <input id="port" type="number" required min="1024" max="65535" value="8765"></label></p>
+  <p><label>本地授权密钥 <input id="localKey" type="password" required autocomplete="off"></label></p>
+  <button>保存</button>
+  <output aria-live="polite"></output>
+</form>
+<script src="options.js"></script>
+</html>

@@ -1,0 +1,16 @@
+{
+  "pageUrl": "https://your-tenant.example.com/quality-check",
+  "purchaseSelector": "td.purchase-code a",
+  "singleNoSelector": "",
+  "port": 8765,
+  "localKey": "",
+  "customerId": 1536,
+  "clientId": "",
+  "clientSecret": "",
+  "tokenPath": "data.token",
+  "authHeader": "Authorization",
+  "authPrefix": "Bearer ",
+  "tokenCacheSeconds": 300,
+  "startTime": "2026-06-01",
+  "endTime": "2026-11-24"
+}

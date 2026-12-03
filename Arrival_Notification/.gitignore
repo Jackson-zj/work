@@ -1,0 +1,14 @@
+.worktrees/
+.tmp/
+.env
+config.yaml
+.venv/
+runtime/
+*.db
+*.sqlite3
+*.log
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/

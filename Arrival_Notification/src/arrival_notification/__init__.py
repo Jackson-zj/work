@@ -1,0 +1,1 @@
+"""Arrival notification automation."""

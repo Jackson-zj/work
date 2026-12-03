@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "赛盒备货单多仓库存",
+  "version": "1.0.2",
+  "description": "按自定义 SKU 在备货单中显示各仓库的可用库存及采购中数量",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "scripts": ["background.js"] },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [{
+    "matches": [
+      "https://gg20.irobotbox.com/IrobotBox/Restock/Local/LocalOrderProduct.aspx*",
+      "https://gg20.irobotbox.com/IrobotBox/Restock/Local/LocalOrderInfoEdit.aspx*"
+    ],
+    "js": ["content.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "saihe-restock-inventory@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    }
+  }
+}
